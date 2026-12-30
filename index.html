@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lo Sgadizzo FantaBoskers</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcdbd,#2b131a);--pan:light-dark(#ffe3d9,#3b1d26);--ink:light-dark(#210d12,#ffe6de);--sub:light-dark(#5d343c,#dcb0ab);--out:light-dark(#1b2fc4,#9db0ff);--in:light-dark(#c30d35,#ff8499)}
+:root{--rule:light-dark(#210d1240,#ffe6de40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:26px}p{margin:.5em 0;max-width:68ch}
+section{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1180px)/2));border-top:3px solid var(--ink)}
+.pan{background:var(--pan)}.sub{color:var(--sub)}small,.sm{font-size:14px}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;margin:7px 0}
+.row b{font-weight:600}.bar{display:flex;align-items:center;gap:8px}.bar i{height:20px;background:var(--out);border-radius:0 4px 4px 0;flex:none}
+.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:2px;width:100%;font-variant-numeric:tabular-nums}th{font-weight:600;font-size:14px;text-align:center;vertical-align:bottom;padding:4px}td{text-align:center;padding:8px 4px}th:first-child{text-align:left;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:clamp(20px,3vw,40px)!important;border:0!important}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 40px;margin-top:14px}
+#net{width:100%;display:block;touch-action:manipulation}#net g{cursor:pointer}#net text{font:600 15px Barlow,Arial;fill:var(--ink)}#net g:focus{outline:none}#net g:focus circle{stroke:var(--ink);stroke-width:4}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font:600 16px Barlow,Arial;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:4px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--out);outline-offset:2px}
+.fig{border-top:1px solid var(--rule);padding:12px 0}.fig .big{font-size:46px;display:block}
+#say{min-height:7.2em;background:var(--pan);padding:14px 16px;border-radius:4px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:4px;font-size:14px;display:none;max-width:240px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section style="border:0">
+<h1>Un messaggio su otto è uno sgadizzo</h1>
+<p>E più di uno su quattro, tra quelli riconosciuti, viaggia sulla tratta Brus–Pacio. Ogni freccia va da chi sgadizza a chi le prende: più è spessa, più sono.</p>
+<div class="seg" role="group" aria-label="Periodo"><button id="p-all" aria-pressed="true">Sempre</button><button id="p-old" aria-pressed="false">2020–2023</button><button id="p-new" aria-pressed="false">Stagione 2026/27</button></div>
+<div class="hero"><svg id="net" role="img" aria-label="Rete degli sgadizzi tra i partecipanti; i numeri sono nella tabella del delta sgadizzo"></svg>
+<div><div id="say" aria-live="polite"></div>
+<div class="fig"><span class="big">148.738</span>messaggi dal 15 settembre 2020 al 30 dicembre 2026</div>
+<div class="fig"><span class="big">1.156</span>sgadizzi riconosciuti tra Brus e Pacio: 633 a 523. Quest'anno però conduce Pacio, 236 a 219</div>
+<div class="fig"><span class="big">1.284</span>messaggi il 21 agosto 2026, il giorno record. 472 li ha scritti Brus</div></div></div>
+</section>
+<section class="pan"><h2>Brus scrive quasi un terzo della chat</h2>
+<p class="sub">Messaggi totali e, tra parentesi, parole in media per messaggio. Edgar, Stefano, Veris, Pignaza e Cremo contano solo per gli anni in cui c'erano.</p><div id="cnt"></div>
+<p>In questa stagione la sua quota sale al 35%: 13.634 messaggi su 39.346 da luglio.</p></section>
+<section><h2>Due anni di fuoco, uno di braci, quasi tre di silenzio</h2><p class="sub">Messaggi al mese. Il gruppo si spegne a ottobre 2023 e riparte il 24 luglio 2026.</p>
+<style>#mon{display:flex;align-items:flex-end;gap:2px;height:210px;border-bottom:2px solid var(--ink)}#mon i{flex:1;background:var(--out);border-radius:3px 3px 0 0}#mon i:hover{background:var(--in)}#mon .gap{flex:7;background:none!important;align-self:center;font:600 14px Barlow;text-align:center;color:var(--sub)}.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}</style>
+<div id="mon"></div><div class="ax"><span>set 2020</span><span id="mx"></span><span>dic 2026</span></div></section>
+<section class="pan"><h2>Di cosa si parla: calcio, e del resto ci si ride sopra</h2>
+<p class="sub">Stima da 300 messaggi estratti a caso e letti uno per uno, foto e video esclusi. Margine: circa 5 punti in più o in meno.</p><div id="top"></div>
+<h3 style="margin-top:28px">E ciascuno, di cosa scrive?</h3><p class="sub">Percentuali calcolate in automatico su tutti i messaggi. Qui contano solo gli sgadizzi espliciti, quindi la colonna è molto più bassa del vero: serve a confrontare le persone tra loro.</p>
+<div class="scroll"><table id="mix"></table></div></section>
+<section><h2>Su cosa ci si sgadizza</h2><p class="sub">Quota dei 4.205 sgadizzi riconosciuti che tocca ogni tema. Uno sgadizzo può toccarne più d'uno, e circa un quarto non rientra in nessuno.</p><div id="tem"></div>
+<h3 style="margin-top:28px">A ciascuno il suo</h3><p class="sub">Su cento sgadizzi ricevuti, quanti toccano quel tema. Solo chi gioca quest'anno. Per Marco e Beppe i numeri sono piccoli (93 e 52 sgadizzi).</p><div class="scroll"><table id="ct"></table></div>
+<p>Genjo è quello a cui si rinfaccia di più il culo, Pacio lo schifo, Podolski le gufate.</p></section>
+<section class="pan"><h2>Il delta sgadizzo</h2><p>Il 2 febbraio 2021 Podolski scriveva: «Gengio calcola un Delta per gli sgadizzamenti». Eccolo: sgadizzi dati meno ricevuti. E chi l'ha chiesto è ultimo.</p>
+<style>.d{display:grid;grid-template-columns:78px minmax(0,1fr) 92px;gap:8px;align-items:center;margin:6px 0}.d span{display:grid;grid-template-columns:1fr 1fr}.d span i{height:20px}.d em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.l{border-right:1px solid var(--ink);display:flex;justify-content:flex-end}</style><div id="del"></div><p class="sub sm">A destra: delta (dati / ricevuti).</p></section>
+<section><h2>I profili</h2><p class="sub">Ritratti semiseri di come scrivete, non di chi siete. Nessuno psicologo è stato consultato.</p>
+<style>#pro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 36px}#pro article{border-top:1px solid var(--rule);padding:20px 0}#pro h3 span{display:block;font-weight:600;font-size:19px;color:var(--in)}blockquote{margin:10px 0 0;font:600 20px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}</style><div id="pro"></div>
+<h3 style="margin-top:20px">Le vecchie glorie</h3><div id="old"></div></section>
+<section class="pan"><h2>Curiosità da bar</h2>
+<style>#cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 32px;margin-top:14px}#cur div{border-top:1px solid var(--rule);padding:14px 0}#cur .big{font-size:40px;display:block}</style><div id="cur"></div>
+<h3 style="margin-top:28px">A che ora si scrive</h3><p class="sub">Doppio turno: dopo pranzo e alle dieci di sera. Lo sgadizzo invece ha un giorno preferito, il lunedì: 901 su 4.205.</p><style>#hr{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:2px solid var(--ink)}#hr i{flex:1;background:var(--out);border-radius:3px 3px 0 0}</style><div id="hr"></div><div class="ax"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></section>
+<section><h2>Quanto fidarsi</h2>
+<p><b>Esatti:</b> messaggi, orari, record, conteggi delle parole, entrate e uscite.</p>
+<p><b>Stimati:</b> gli argomenti. Sul campione letto a mano, la classificazione automatica ha indovinato circa 6 volte su 10. Va presa come tendenza.</p>
+<p><b>Sgadizzi:</b> il programma riconosce quelli espliciti, 4.205. Nel campione erano 38 su 300, cioè tra il 9% e il 17% dei messaggi: in tutto forse 18.000. Ironia sottile, meme e vocali sfuggono, e qualche insulto diretto a un calciatore è finito nel conto.</p>
+<p><b>Bersagli:</b> ricavati da tag, soprannomi e botta e risposta, perché l'export non dice a quale messaggio si risponde. 163 sgadizzi sono rimasti senza destinatario e non sono nella rete.</p></section>
+<div id="tip"></div>
+<script>{
+const D={"O":["Brus","Pacio","Podolski","Genjo","Simone","Borghi","Marco","Beppe","Edgar","Stefano","Veris","Pignaza","Cremo"],"N":[46025,23523,27735,12430,6920,6650,2808,1555,8607,7445,3726,1028,286],"W":[7.6,6.1,4.3,7.7,5.9,4.1,5.9,5.5,6.6,5.3,6.0,5.6,3.6],"E":{"all":[[0,633,225,231,68,65,37,12,69,40,31,23,19],[523,0,127,83,51,31,22,25,54,18,10,3,1],[80,90,0,41,11,19,13,1,19,18,5,0,1],[175,78,83,0,13,23,9,4,20,8,6,6,4],[75,34,29,14,0,3,4,6,5,3,1,1,0],[51,38,41,9,4,0,1,0,8,7,3,1,0],[32,11,11,5,6,0,0,2,4,0,1,2,0],[7,21,0,4,1,1,1,0,2,0,0,0,0],[63,82,35,27,8,14,4,2,0,12,5,1,5],[11,6,45,6,3,12,2,0,8,0,2,3,7],[27,15,20,3,2,7,0,0,8,5,0,2,2],[4,0,3,0,0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,1,1,0,0,0]],"old":[[0,414,174,210,34,50,28,1,69,40,31,23,19],[287,0,65,39,16,26,3,2,54,18,10,3,1],[57,53,0,35,8,15,7,0,19,18,5,0,1],[138,44,67,0,4,21,3,1,20,7,5,6,4],[37,16,21,7,0,1,4,4,5,3,1,1,0],[50,28,40,7,1,0,1,0,8,7,3,1,0],[22,2,7,3,3,0,0,2,4,0,1,2,0],[0,1,0,2,1,0,0,0,2,0,0,0,0],[63,82,35,27,8,14,4,2,0,12,5,1,5],[11,6,45,6,3,12,2,0,8,0,2,3,7],[27,15,20,3,2,7,0,0,8,5,0,2,2],[4,0,3,0,0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,1,1,0,0,0]],"new":[[0,219,51,21,34,15,9,11,0,0,0,0,0],[236,0,62,44,35,5,19,23,0,0,0,0,0],[23,37,0,6,3,4,6,1,0,0,0,0,0],[37,34,16,0,9,2,6,3,0,1,1,0,0],[38,18,8,7,0,2,0,2,0,0,0,0,0],[1,10,1,2,3,0,0,0,0,0,0,0,0],[10,9,4,2,3,0,0,0,0,0,0,0,0],[7,20,0,2,0,1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0]]},"mix":[[66.0,8.8,1.2,3.5,4.0,16.5],[52.3,5.3,1.2,4.3,13.1,23.7],[53.1,4.1,1.3,1.2,22.4,17.7],[62.0,10.7,2.9,3.7,4.5,16.1],[61.0,8.7,1.2,2.9,6.9,19.3],[59.3,5.3,1.3,2.6,14.7,16.8],[62.8,7.5,0.7,2.9,11.2,15.0],[55.1,7.5,1.0,2.6,11.7,22.1],[57.7,7.5,2.6,3.2,5.5,23.5],[52.6,5.8,1.1,1.5,13.9,25.1],[56.7,4.5,0.6,2.7,9.6,26.0],[40.1,4.8,1.1,0.8,14.7,38.4],[33.5,4.6,0.4,1.1,22.8,37.7]],"T":["Insulto puro (bamboz, bambino…)","Pianti e lamentele","«Fai schifo»","Squadra e giocatori scarsi","Culo e fortuna","Mercato, asta e soldi","Fatti i fatti tuoi","Gufate e macumbe","Umiltà e arroganza","Capirci di calcio"],"tc":[755,558,492,467,460,238,232,203,167,151],"th":[[17,15,8,8,6,6,7,4,4,3],[19,9,16,13,15,5,5,3,2,5],[17,15,11,11,8,7,6,10,6,2],[15,14,11,11,20,4,3,3,3,4],[17,13,14,11,8,5,3,7,4,4],[20,15,9,11,9,7,7,8,5,3],[12,16,13,5,16,9,5,5,3,1],[23,8,8,19,12,6,2,4,2,2],[21,20,9,11,10,6,7,6,3,3],[18,11,9,11,15,3,8,4,7,4],[20,20,6,23,11,3,2,6,6,3],[21,17,19,17,7,10,5,5,5,5],[8,21,8,13,15,10,0,0,15,0]],"mon":[["2020-09",4087],["2020-10",6220],["2020-11",5467],["2020-12",6369],["2021-01",7278],["2021-02",7902],["2021-03",6720],["2021-04",5595],["2021-05",4502],["2021-06",1474],["2021-07",651],["2021-08",5604],["2021-09",6308],["2021-10",4724],["2021-11",3681],["2021-12",2975],["2022-01",6328],["2022-02",6717],["2022-03",1141],["2022-04",1902],["2022-05",1835],["2022-06",338],["2022-07",2214],["2022-08",2290],["2022-09",1019],["2022-10",481],["2022-11",459],["2022-12",166],["2023-01",1264],["2023-02",749],["2023-03",766],["2023-04",711],["2023-05",503],["2023-06",439],["2023-07",90],["2023-08",344],["2023-09",62],["2023-10",17],["2026-07",496],["2026-08",14414],["2026-09",8443],["2026-10",7514],["2026-11",4729],["2026-12",3750]],"h":[2736,790,177,24,41,8,61,344,1488,4061,5878,7121,10305,13649,12637,9513,7851,8069,8956,11849,11846,10956,13737,6641]};
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString('it-IT',{useGrouping:'always'}),sum=a=>a.reduce((x,y)=>x+y,0),O=D.O,NS='http://www.w3.org/2000/svg';
+const tip=(el,t)=>{el.addEventListener('pointermove',e=>{const b=$('tip');b.textContent=t;b.style.display='block';b.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-b.offsetWidth-8))+'px';b.style.top=Math.max(8,e.clientY-44)+'px'});el.addEventListener('pointerleave',()=>$('tip').style.display='none')};
+let per='all',sel=null;
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+function say(){const E=D.E[per],b=$('say');
+ if(sel==null){b.innerHTML='<h3>Tocca un nome</h3><p>Vedi chi sgadizza (<b style="color:var(--out)">blu</b>) e da chi le prende (<b style="color:var(--in)">rosso</b>). Le frecce più sottili sono nascoste finché non scegli qualcuno.</p>';return}
+ const o=E[sel],i=E.map(r=>r[sel]),mo=o.indexOf(Math.max(...o)),mi=i.indexOf(Math.max(...i));
+ b.innerHTML=`<h3>${O[sel]}</h3><p>Ne ha dati <b>${f(sum(o))}</b> e presi <b>${f(sum(i))}</b>. Bersaglio preferito: ${O[mo]} (${o[mo]}). Lo sgadizza di più: ${O[mi]} (${i[mi]}).</p>`}
+function draw(){const s=$('net'),W=s.clientWidth;if(!W)return;const E=D.E[per],ids=[0,3,8,2,5,9,1,4,10,6,11,7,12].filter(i=>per!='new'||i<8),H=Math.min(W*.92,620),cx=W/2,cy=H/2,R=[W/2-56,H/2-54];
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';s.replaceChildren();
+ const pos={};ids.forEach((i,k)=>{const a=-Math.PI/2+k*2*Math.PI/ids.length;pos[i]=[cx+R[0]*Math.cos(a),cy+R[1]*Math.sin(a)]});
+ const mx=Math.max(...E.flat()),rec=i=>sum(E.map(r=>r[i])),mr=Math.max(...ids.map(rec)),rad=i=>7+17*Math.sqrt(rec(i)/mr),ed=[];
+ for(const a of ids)for(const b of ids){const v=E[a][b];if(v&&a!=b&&(sel==null?v>=mx*.022:a==sel||b==sel))ed.push([a,b,v])}
+ ed.sort((x,y)=>x[2]-y[2]);
+ for(const[a,b,v]of ed){const[x1,y1]=pos[a],[x2,y2]=pos[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),q=[(x1+x2)/2-dy*.13,(y1+y2)/2+dx*.13],w=1+15*Math.sqrt(v/mx)*Math.sqrt(v/mx)**.6;
+  const tx=x2-q[0],ty=y2-q[1],T=Math.hypot(tx,ty),ux=tx/T,uy=ty/T,r=rad(b)+3,h=6+w*.9,ex=x2-ux*r,ey=y2-uy*r,bx=ex-ux*h,by=ey-uy*h,hw=3.5+w*.75,c=sel==null?'var(--out)':a==sel?'var(--out)':'var(--in)',op=sel==null?.28+.6*Math.sqrt(v/mx):.8;
+  const g=mk('g',{opacity:op},s);mk('path',{d:`M${x1} ${y1}Q${q[0]} ${q[1]} ${bx} ${by}`,fill:'none',stroke:c,'stroke-width':w},g);mk('path',{d:`M${ex} ${ey}L${bx-uy*hw} ${by+ux*hw}L${bx+uy*hw} ${by-ux*hw}Z`,fill:c},g);
+  const hit=mk('path',{d:`M${x1} ${y1}Q${q[0]} ${q[1]} ${bx} ${by}`,fill:'none',stroke:'transparent','stroke-width':Math.max(14,w)},g);tip(hit,`${O[a]} → ${O[b]}: ${f(v)} sgadizzi`)}
+ for(const i of ids){const[x,y]=pos[i],r=rad(i),g=mk('g',{tabindex:0,role:'button','aria-label':O[i]},s);mk('circle',{cx:x,cy:y,r:26,fill:'transparent'},g);mk('circle',{cx:x,cy:y,r,fill:i===sel?'var(--in)':'var(--ink)',stroke:'var(--bg)','stroke-width':2},g);
+  const up=y<cy-H*.12;const t=mk('text',{x,y:up?y-r-6:y+r+17,'text-anchor':'middle',stroke:'var(--bg)','stroke-width':4,'paint-order':'stroke'},g);t.textContent=O[i];
+  const go=()=>{sel=sel===i?null:i;draw();say()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})}}
+for(const p of['all','old','new'])$('p-'+p).addEventListener('click',()=>{per=p;if(p=='new'&&sel>7)sel=null;for(const q of['all','old','new'])$('p-'+q).setAttribute('aria-pressed',q==p);draw();say()});
+const ro=new ResizeObserver(draw);ro.observe($('net').parentElement);say();
+const bars=(id,rows,m)=>$(id).innerHTML=rows.map(([a,v,t])=>`<div class="row"><b>${a}</b><div class="bar"><i style="width:${v/m*62}%"></i><span>${t}</span></div></div>`).join('');
+bars('cnt',O.map((o,i)=>[o,D.N[i],`${f(D.N[i])} <span class="sub">(${String(D.W[i]).replace('.',',')})</span>`]).sort((a,b)=>b[1]-a[1]),D.N[0]);
+bars('top',[['Calcio',37],['Reazioni',17],['Altro',15],['Rose',14],['Sgadizzi',13],['Regole',5]].map(([a,v])=>[a,v,v+'% <span class="sub">'+({Calcio:'partite, gol, voti, giocatori',Reazioni:'risate, faccine, «mwl»',Altro:'cene, serate, vita',Rose:'formazioni, scambi, mercato, asta',Sgadizzi:'da un amico all’altro',Regole:'regole, rosse, sondaggi'})[a]+'</span>']),75);
+bars('tem',D.T.map((t,i)=>[t.replace(' (bamboz, bambino…)',''),D.tc[i]/42.05,Math.round(D.tc[i]/42.05)+'%']),18);
+for(const r of $('tem').children)r.style.gridTemplateColumns='minmax(120px,210px) minmax(0,1fr)';
+const heat=(id,h,rows,mx)=>$(id).innerHTML=`<thead><tr><th></th>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+rows.map(([n,v])=>`<tr><th>${n}</th>${v.map((x,k)=>`<td style="background:color-mix(in srgb,var(--out) ${Math.round(Math.min(1,x/mx[k])*38)}%,transparent)">${String(x).replace('.',',')}</td>`).join('')}</tr>`).join('')+'</tbody>';
+heat('mix',['Calcio','Rose','Regole','Sgadizzi','Reazioni','Altro'],O.map((o,i)=>[o,D.mix[i]]),[0,1,2,3,4,5].map(k=>Math.max(...D.mix.map(r=>r[k]))));
+heat('ct',['Insulto puro','Pianti','Fai schifo','Scarsi','Culo','Mercato','Fatti tuoi','Gufate','Umiltà','Capirci'],O.slice(0,8).map((o,i)=>[o,D.th[i]]),Array(10).fill(23));
+const mm=Math.max(...D.mon.map(x=>x[1])),ms=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+for(const[k,v]of D.mon){if(k=='2026-07'){const g=document.createElement('div');g.className='gap';g.textContent='silenzio';$('mon').append(g)}const i=document.createElement('i');i.style.height=Math.max(.5,v/mm*100)+'%';tip(i,`${ms[k.slice(5)-1]} ${k.slice(0,4)}: ${f(v)}`);$('mon').append(i)}
+{const t=D.mon.reduce((a,b)=>b[1]>a[1]?b:a);$('mx').textContent=`picco: ${ms[t[0].slice(5)-1]} ${t[0].slice(0,4)}, ${f(t[1])}`}
+D.h.forEach((v,k)=>{const i=document.createElement('i');i.style.height=v/Math.max(...D.h)*100+'%';tip(i,`ore ${k}: ${f(v)}`);$('hr').append(i)});
+const E=D.E.all,dl=O.map((o,i)=>[o,sum(E[i]),sum(E.map(r=>r[i]))]).map(r=>[...r,r[1]-r[2]]).sort((a,b)=>b[3]-a[3]),dm=Math.max(...dl.map(r=>Math.abs(r[3])));
+$('del').innerHTML=dl.map(([o,g,r,d])=>`<div class="d"><b>${o}</b><span><div class="l"><i style="width:${d<0?-d/dm*100:0}%;background:var(--in)"></i></div><div><i style="display:block;width:${d>0?d/dm*100:0}%;background:var(--out)"></i></div></span><em><b>${d>0?'+':d<0?'−':''}${Math.abs(d)}</b><br><small class="sub">${f(g)} / ${f(r)}</small></em></div>`).join('');
+$('pro').innerHTML=[
+['Brus','Il monologhista','46.025 messaggi e il record di 21 di fila senza risposta: il 18 settembre 2026, un’arringa contro la «cupola» di Gengiopoli, chiusa con un pugno alzato e una rosa. Scrive, polemizza, esce dal gruppo (10 volte) e viene rimesso dentro. Dice «schifo» quasi quanto tutti gli altri messi insieme: 705 volte su 1.512. Ha spesso l’ultima parola prima che la chat si addormenti.','Non ti farei investire neanche i soldi del monopoli'],
+['Pacio','Il parafulmine che risponde','È il secondo più sgadizzato, ma nessuno sgadizza con la sua frequenza: 42 ogni mille messaggi. Buttato fuori dal gruppo 8 volte, un record. Suoi 49 dei 58 diti medi della chat. Ride scrivendo, con una quantità variabile di «ah».','Tra essere il primo dei perdenti è un mediocre perdente cosa cambia'],
+['Podolski','L’esteta','Messaggi corti, 4 parole di media, e più di uno su cinque è una reazione. Incassa il doppio di quello che dà. Il detentore morale di «bamboz» (60 su 113) guida anche la classifica delle imprecazioni ad alto contenuto teologico, 287.','Io faccio scelte estetiche'],
+['Genjo','Lo statistico col dente avvelenato','Regole, calendari, sondaggi: ne ha lanciati 9, più di tutti. Scrive i messaggi più lunghi, 7,7 parole, e ha battezzato mezzo gruppo: «piangerai» è suo 48 volte. Delta quasi perfetto: 429 dati, 423 presi. Il tema fisso contro di lui è il culo.','Perché la matematica è parte di me'],
+['Simone','Il commentatore a bordo campo','Un messaggio su dieci è una foto o un video, la quota più alta del gruppo. Entra, piazza il soprannome e aspetta. La citazione, precisa lui, è di Podolski. Fa molte domande, quasi una ogni dieci messaggi. Il suo obiettivo naturale è Brus.','Rik è come It, si ciba delle paure altrui'],
+['Borghi','Il saggio che non legge','Quattro parole a messaggio, spesso alle dieci di sera. Quest’anno è il meno loquace tra chi gioca: 788 messaggi. In compenso ha il bestiario di faccine più ricco, con cavallette, serpenti e api. E un talento per la chiusura.','169 messaggi. Che non leggerò'],
+['Marco','Il gufo consapevole','Il più nottambulo: il 6% dei suoi messaggi arriva tra mezzanotte e le sei. Seconda faccina preferita: la mano in fronte (122). Teorico della giustizia arbitrale e della narrativa, entra poco ma sempre a partita in corso.','Dipende dalla narrativa'],
+['Beppe','Il più divertente, dati alla mano','In questa stagione il 12% dei suoi interventi è seguito da una risata, quasi il doppio di chiunque altro. Scrive poco e punta su idoli improbabili e centrocampisti nigeriani. Il suo bersaglio preferito è Pacio.','Oltre culo ho memoria a differenza tua']
+].map(([n,s,t,q])=>`<article><h3>${n}<span>${s}</span></h3><p>${t}</p><blockquote>«${q}»</blockquote></article>`).join('');
+$('old').innerHTML=[['Edgar, il giustiziere','amministratore fino al 2026, autore di tutte le espulsioni. Motivazione tipo: «Troppa arroganza».'],['Stefano, il cronista','una fissa per Podolski, 45 sgadizzi su 105, e un 😂 ogni sette messaggi.'],['Veris, il sornione','poche parole e tante risate raccolte. «Non hanno ancora inventato un emoticon per il sarcasmo».'],['Pignaza, il romantico','«Si gioca col cuore e con l istinto», scritto il primo giorno. Ha dato 8 sgadizzi e ne ha presi 42.'],['Cremo, il silenzioso','286 messaggi in tutto, 3 sgadizzi dati. Un signore.']].map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('');
+$('cur').innerHTML=[['19','espulsioni dal gruppo, tutte firmate Edgar: Pacio 8, Brus 6, Podolski 4, Pignaza 1'],['1.271','«mo va là» in ogni grafia possibile, da mwl a movala. Primo Brus con 351'],['1.100','volte la parola «culo» e derivati. Brus 510, Genjo 195'],['828','pianti, piangina e affini. Brus 232, Genjo 196: si accusano a vicenda'],['732','gufi e gufate. Brus 208, Podolski 113'],['799','imprecazioni teologiche. Podio: Podolski 287, Brus 242, Pacio 159'],['219','«delta culo», di cui 116 di Brus e 58 di Genjo, cioè chi lo contesta e chi lo calcola'],['34','«zona Pacini». Pacio la nomina 3 volte, Brus 21']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('');
+}</script></body></html>
